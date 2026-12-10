@@ -1,0 +1,133 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/*//////// Main Background//////////// */
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.main::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    background-image: var(--season-bg);
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+.main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.30);
+    z-index: -1;
+}
+
+/* ///////////Season Card/////////// */
+
+.season-card {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    animation: appear 0.8s ease;
+}
+
+.season-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+/* //////////Card Content//////////// */
+
+.card-content {
+    padding: 28px;
+    text-align: center;
+}
+
+.season-label {
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.card-content h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ////////////Footer /////////*/
+
+.card-footer {
+    border-top: 1px solid #eee;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777;
+    font-size: 14px;
+}
+
+/* //////////Animation //////////*/
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*//////////// Responsive//////// */
+
+@media (max-width: 576px) {
+    .season-card {
+        max-width: 330px;
+    }
+
+    .season-card img {
+        height: 200px;
+    }
+
+    .card-content h1 {
+        font-size: 25px;
+    }
+}
